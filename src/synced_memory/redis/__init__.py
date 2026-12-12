@@ -22,12 +22,14 @@ class Memory(MemoryBase):
         db_prefix: str = "memory:",
         redis_prefix: str | None = None,
         dragonflydb_prefix: str | None = None,
+        **options,
     ):
         effective = redis_prefix or dragonflydb_prefix or db_prefix
         super().__init__(
             backend_hostname=redis_hostname,
             backend_port=redis_port,
             backend_prefix=effective,
+            **options,
         )
 
 
@@ -45,6 +47,7 @@ class PrefixedMemory(PrefixedMemoryBase):
         db_prefix: str = "memory:",
         redis_prefix: str | None = None,
         dragonflydb_prefix: str | None = None,
+        **options,
     ):
         effective = redis_prefix or dragonflydb_prefix or db_prefix
         super().__init__(
@@ -52,4 +55,5 @@ class PrefixedMemory(PrefixedMemoryBase):
             backend_hostname=redis_hostname,
             backend_port=redis_port,
             backend_prefix=effective,
+            **options,
         )

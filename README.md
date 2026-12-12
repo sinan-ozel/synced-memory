@@ -121,6 +121,50 @@ import pickle
 pickle.dump(plain_list, file)  # Works!
 ```
 
+## 🧩 Works Like a Dict
+
+Everything also works with dictionary syntax. Item access accepts any name (job ids, names starting with `_`, names that clash with a method) and gives `KeyError` for missing ones:
+
+```python
+mem = Memory()
+mem["job:42"] = {"status": "queued"}
+mem["job:42"]["status"] = "running"   # Syncs
+
+"job:42" in mem        # True, checked in the backend
+len(mem)               # number of names
+list(mem)              # the names, from the backend
+del mem["job:42"]
+```
+
+A value changed or deleted by another process is seen on the next read; the local cache only answers while the backend is unreachable.
+
+## ⚛️ Atomic Operations
+
+`setdefault` and `pop` behave like their `dict` namesakes, and are atomic across processes and pods:
+
+```python
+owner = mem.setdefault("leader", "pod-a")   # one pod wins, all get the same value
+ticket = mem.pop("ticket", None)            # only one caller receives it
+```
+
+Other writes are last-write-wins on the whole top-level value: two processes editing the same name at the same moment can overwrite each other. Give each writer its own name (for example one name per job) and this never matters.
+
+## ⏳ Expiry
+
+```python
+mem = Memory(ttl=3600)          # every value expires an hour after its last write
+mem.expire("session", 60)       # this name expires in a minute
+mem.expire("session", None)     # this name never expires
+```
+
+## 🔐 Authentication
+
+```python
+mem = Memory(redis_hostname="redis.example.com", password="...", username="app", db=1, ssl=True)
+```
+
+The same settings can come from `REDIS_PASSWORD`, `REDIS_USERNAME`, `REDIS_DB` and `REDIS_SSL`.
+
 ## 🗂️ Namespacing
 
 By default, `synced-memory` uses `memory:` as its key prefix. Override with `REDIS_PREFIX`:
@@ -148,6 +192,7 @@ print(mem.state)  # {'step': 1}
 - `REDIS_HOST`: Backend hostname (default: `redis`)
 - `REDIS_PORT`: Backend port (default: `6379`)
 - `REDIS_PREFIX`: Key prefix (default: `memory:`)
+- `REDIS_PASSWORD`, `REDIS_USERNAME`, `REDIS_DB`, `REDIS_SSL`: Authentication, database number and TLS
 
 ```
 
