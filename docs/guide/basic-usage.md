@@ -15,7 +15,7 @@ backend) and uses the prefix `memory:`.
 ## Setting Values
 
 ```python
-mem.counter = 42
+mem.counter = 1729
 mem.name = "Alice"
 mem.active = True
 mem.score = 98.5
@@ -28,7 +28,7 @@ All values are JSON-serialized and written to the backend.
 ## Getting Values
 
 ```python
-print(mem.counter)  # 42
+print(mem.counter)  # 1729
 print(mem.name)     # Alice
 print(mem.active)   # True
 print(mem.items)    # [1, 2, 3]

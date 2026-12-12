@@ -32,12 +32,12 @@ from synced_memory.redis import Memory      # Redis
 from synced_memory.dragonflydb import Memory  # DragonflyDB
 
 mem = Memory()
-mem.answer = 42
-print(mem.answer)  # 42
+mem.answer = 1729
+print(mem.answer)  # 1729
 
 # Across processes or instances:
 mem2 = Memory()
-print(mem2.answer)  # 42
+print(mem2.answer)  # 1729
 
 mem.settings = {"theme": "dark", "volume": 0.75}
 print(mem.settings)  # {'theme': 'dark', 'volume': 0.75}
