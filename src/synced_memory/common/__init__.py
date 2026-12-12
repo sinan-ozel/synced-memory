@@ -884,7 +884,7 @@ class PrefixedMemoryBase(MemoryBase):
         backend_hostname (str): Backend host.
         backend_port (int): Backend port.
         backend_prefix (str): Base key prefix.
-        **options: Connection and behaviour options of MemoryBase
+        options (Any): Connection and behaviour options of MemoryBase
             (password, username, db, ssl, ttl, preload).
     """
 
