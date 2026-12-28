@@ -14,10 +14,12 @@ import redis
 from synced_memory.dragonflydb import Memory as MemoryFromDragonfly
 from synced_memory.redis import Memory as MemoryFromRedis
 from synced_memory.redis import SyncedDict, SyncedList
+from synced_memory.valkey import Memory as MemoryFromValkey
 
 BACKENDS = [
     pytest.param((MemoryFromRedis, "redis", 6379), id="redis"),
     pytest.param((MemoryFromDragonfly, "dragonflydb", 6379), id="dragonflydb"),
+    pytest.param((MemoryFromValkey, "valkey", 6379), id="valkey"),
 ]
 
 

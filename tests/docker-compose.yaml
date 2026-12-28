@@ -12,6 +12,7 @@ services:
       - redis
       - dragonflydb
       - redis-auth
+      - valkey
     volumes:
       - ../tests:/app/tests
 
@@ -30,4 +31,15 @@ services:
     image: docker.dragonflydb.io/dragonflydb/dragonfly
     ports:
       - "6380:6379"
+    restart: unless-stopped
+    # Running as root, the image's own entrypoint re-execs itself as `dfly`
+    # via `setpriv`, which this workbench's rootless container runtime
+    # can't do. Starting already as `dfly` (uid/gid 999) skips that branch
+    # entirely (same fix as frugal-agent/tests/docker-compose.yaml).
+    user: "999:999"
+
+  valkey:
+    image: valkey/valkey:8
+    ports:
+      - "6381:6379"
     restart: unless-stopped
